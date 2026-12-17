@@ -1,0 +1,1850 @@
+
+/* ========================================
+   MGB ADMIN PORTAL
+   Clean and Interactive Government UI
+======================================== */
+
+/* ========================================
+   1. GENERAL PAGE STYLE
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #252536;
+}
+
+/* ========================================
+   2. GOVERNMENT HEADER
+======================================== */
+
+.government-header {
+    min-height: 100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 5%;
+    color: #ffffff;
+    background: linear-gradient(110deg, #003b36, #087779);
+}
+
+.seal-placeholder {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    background: #ffffff;
+    border: 3px dotted #75aeb0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #176d70;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.header-text {
+    line-height: 1.35;
+}
+
+.header-text .republic {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.header-text h2 {
+    margin: 2px 0;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.header-text p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* ========================================
+   3. PAGE HEADING
+======================================== */
+
+.page-heading {
+    margin: 0;
+    padding: 17px 28px 14px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9eeee;
+}
+
+.page-heading h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: #252536;
+}
+
+/* ========================================
+   4. ADMIN LAYOUT
+======================================== */
+
+.admin-container {
+    display: flex;
+    align-items: stretch;
+    min-height: 570px;
+    gap: 0;
+    background: #f5f7f7;
+}
+
+/* ========================================
+   5. MODERN SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 570px;
+    padding: 20px 14px 15px;
+    background: linear-gradient(180deg, #003b36 0%, #064c47 100%);
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    transition: width 0.3s ease, min-width 0.3s ease;
+    overflow: hidden;
+}
+
+/* Sidebar branding */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 5px 19px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.sidebar-brand-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.sidebar-brand-text strong {
+    font-size: 12px;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+}
+
+.sidebar-brand-text small {
+    color: #a9cfca;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.sidebar-toggle {
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+    border: none;
+    border-radius: 7px;
+    color: #d9efeb;
+    background: rgba(255,255,255,0.10);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+/* Admin profile */
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 17px 2px 20px;
+    padding: 12px 9px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 10px;
+}
+
+.sidebar-avatar {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d5e9e3;
+    color: #07534b;
+    border-radius: 50%;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.5;
+}
+
+.sidebar-user-info strong {
+    font-size: 12px;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-info small {
+    font-size: 10px;
+    color: #b8d2ce;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    color: #c8e5dc;
+    font-size: 9px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #65d69a;
+    border-radius: 50%;
+}
+
+/* Navigation sections */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-section-label {
+    margin: 13px 10px 5px;
+    color: #8eb9b3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+/* Navigation links and dropdown buttons */
+
+.sidebar-link {
+    position: relative;
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #dcebe8;
+    text-decoration: none;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.sidebar-link > i:first-child {
+    width: 19px;
+    min-width: 19px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.10);
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.10);
+    transform: translateX(2px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(100deg, #16877c, #087779);
+    border-color: rgba(255,255,255,0.16);
+    color: #ffffff;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.13);
+}
+
+.sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: #a9e5d3;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Dropdown navigation */
+
+.sidebar-dropdown .dropdown-arrow {
+    margin-left: auto;
+    min-width: auto;
+    font-size: 11px;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-dropdown[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 0;
+    overflow: hidden;
+    padding-left: 18px;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+}
+
+.sidebar-submenu.show {
+    max-height: 350px;
+    opacity: 1;
+}
+
+.sidebar-submenu a {
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    color: #bdd5d1;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-submenu a i {
+    min-width: 17px;
+    font-size: 14px;
+}
+
+.sidebar-submenu a:hover {
+    background: rgba(255,255,255,0.09);
+    color: #ffffff;
+}
+
+.sidebar-submenu a.active {
+    color: #ffffff;
+    background: rgba(255,255,255,0.13);
+    border-color: rgba(255,255,255,0.10);
+}
+
+/* Sidebar bottom and logout */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.sidebar-bottom-divider {
+    height: 1px;
+    margin-bottom: 13px;
+    background: rgba(255,255,255,0.14);
+}
+
+.sidebar-bottom form {
+    margin: 0;
+}
+
+.logout-button {
+    min-height: 42px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #f2d4d4;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-button i {
+    min-width: 18px;
+    font-size: 17px;
+}
+
+.logout-button:hover {
+    background: rgba(220,53,69,0.16);
+    border-color: rgba(255,255,255,0.10);
+    color: #ffffff;
+}
+
+.sidebar-footer-text {
+    margin-top: 12px;
+    text-align: center;
+    color: #86aaa5;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+}
+
+/* ========================================
+   6. COLLAPSIBLE SIDEBAR
+======================================== */
+
+.admin-container.sidebar-collapsed .sidebar {
+    width: 78px;
+    min-width: 78px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.admin-container.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.admin-container.sidebar-collapsed .sidebar-brand-text,
+.admin-container.sidebar-collapsed .sidebar-user-info,
+.admin-container.sidebar-collapsed .sidebar-section-label,
+.admin-container.sidebar-collapsed .sidebar-link span,
+.admin-container.sidebar-collapsed .sidebar-dropdown .dropdown-arrow,
+.admin-container.sidebar-collapsed .sidebar-submenu,
+.admin-container.sidebar-collapsed .logout-button span,
+.admin-container.sidebar-collapsed .sidebar-footer-text {
+    display: none;
+}
+
+.admin-container.sidebar-collapsed .sidebar-toggle {
+    margin-left: auto;
+}
+
+.admin-container.sidebar-collapsed .sidebar-user {
+    justify-content: center;
+    padding: 8px 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.admin-container.sidebar-collapsed .sidebar-link,
+.admin-container.sidebar-collapsed .logout-button {
+    justify-content: center;
+    padding: 10px 5px;
+}
+
+.admin-container.sidebar-collapsed .sidebar-link > i:first-child,
+.admin-container.sidebar-collapsed .logout-button i {
+    margin: 0;
+}
+
+.admin-container.sidebar-collapsed .sidebar-link.active::before {
+    left: -12px;
+}
+
+/* ========================================
+   7. MAIN CONTENT
+======================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 22px;
+    background: #f5f7f7;
+}
+
+/* ========================================
+   8. CONTENT HEADER
+======================================== */
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dfe7e6;
+}
+
+.content-header h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    color: #252536;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-button {
+    position: relative;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #252536;
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #dc3545;
+    border-radius: 50%;
+    top: 3px;
+    right: 2px;
+}
+
+/* ========================================
+   9. DASHBOARD SUMMARY CARDS
+======================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 22px;
+}
+
+.dashboard-card {
+    min-height: 84px;
+    background: #ffffff;
+    color: #252536;
+    padding: 15px 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e5ebea;
+    border-left: 4px solid #087779;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(0, 45, 41, 0.04);
+}
+
+.dashboard-card:nth-child(2) {
+    border-left-color: #f5a623;
+}
+
+.dashboard-card:nth-child(3) {
+    border-left-color: #319447;
+}
+
+.dashboard-card:nth-child(4) {
+    border-left-color: #dc3545;
+}
+
+.card-icon {
+    font-size: 24px;
+    color: #087779;
+}
+
+.card-info p {
+    font-size: 12px;
+    color: #77778b;
+    margin: 0 0 4px;
+}
+
+.card-info h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+    color: #252536;
+}
+
+/* ========================================
+   10. APPLICATION SECTION
+======================================== */
+
+.application-section {
+    background: #ffffff;
+    padding: 14px;
+    border: 1px solid #e8eeee;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(0, 45, 41, 0.03);
+}
+
+/* ========================================
+   11. SEARCH AND FILTER TOOLBAR
+======================================== */
+
+.table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #ffffff;
+    margin-bottom: 14px;
+    border: 1px solid #e8eeee;
+    border-radius: 7px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 170px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #d7e1df;
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.filter-select {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #d7e1df;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 12px;
+}
+
+.export-button {
+    padding: 7px 13px;
+    background: #ffffff;
+    border: 1px solid #087779;
+    color: #087779;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.export-button:hover {
+    background: #087779;
+    color: #ffffff;
+}
+
+/* ========================================
+   12. APPLICATION TABLE
+======================================== */
+
+.application-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #e5ebea;
+}
+
+.application-table th {
+    font-weight: bold;
+    font-size: 12px;
+    padding: 13px 12px;
+    white-space: nowrap;
+    text-align: left;
+    background: #eaf3f1;
+    color: #23433f;
+}
+
+.application-table td {
+    padding: 14px 12px;
+    font-size: 12px;
+    color: #374443;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.application-table tbody tr:hover {
+    background: #f2f8f7;
+}
+
+.empty-table {
+    height: 260px;
+    text-align: center;
+    background: #ffffff;
+    border: none;
+    vertical-align: middle;
+}
+
+.empty-table i {
+    font-size: 30px;
+    color: #999999;
+}
+
+.empty-table p {
+    color: #777777;
+    margin: 5px 0;
+}
+
+/* ========================================
+   13. BUTTON CONSISTENCY
+======================================== */
+
+.main-content .btn {
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.main-content .btn-success {
+    background: #087779;
+    border-color: #087779;
+}
+
+.main-content .btn-success:hover {
+    background: #065f60;
+    border-color: #065f60;
+}
+
+/* ========================================
+   14. GOVERNMENT FOOTER
+======================================== */
+
+.government-footer {
+    background: #003b36;
+    color: #e0eeec;
+    text-align: center;
+    padding: 13px;
+    margin-top: 0;
+    font-size: 10px;
+    min-height: 40px;
+}
+
+/* ========================================
+   15. JOB POSTING SELECTION CHIPS
+======================================== */
+
+.selection-chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.selection-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #eef1f5;
+    border: 1px solid #e0e5eb;
+    border-radius: 25px;
+    color: #263445;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0;
+}
+
+.selection-chip input {
+    display: none;
+}
+
+.selection-chip i {
+    font-size: 15px;
+    color: #64748b;
+}
+
+.selection-chip:hover {
+    background: #e0e9e7;
+    border-color: #087779;
+}
+
+.selection-chip:has(input:checked) {
+    background: #dcece9;
+    border-color: #087779;
+    color: #003b36;
+}
+
+.selection-chip:has(input:checked) i {
+    color: #087779;
+}
+
+.role-badge {
+    background: #e2f1ed;
+    color: #075b51;
+    font-weight: 600;
+}
+
+/* ========================================
+   16. PERMISSION MATRIX
+======================================== */
+
+.permission-matrix {
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.permission-matrix table {
+    min-width: 760px;
+}
+
+.permission-matrix .permission-name-column {
+    min-width: 250px;
+}
+
+.permission-matrix .permission-toggle {
+    width: 2.5em;
+    height: 1.25em;
+    cursor: pointer;
+}
+
+.permission-matrix .permission-toggle:checked {
+    background-color: #087779;
+    border-color: #087779;
+}
+
+.permission-matrix .permission-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* ========================================
+   17. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 992px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .government-header {
+        padding: 14px 18px;
+    }
+
+    .header-text h2 {
+        font-size: 15px;
+    }
+
+    .header-text {
+        font-size: 11px;
+    }
+
+    .seal-placeholder {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+    }
+
+    .page-heading {
+        padding: 15px 18px;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-menu {
+        gap: 6px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .application-section {
+        overflow-x: auto;
+    }
+
+    .application-table {
+        min-width: 650px;
+    }
+
+    /* Keep sidebar contents visible on mobile */
+    .admin-container.sidebar-collapsed .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-container.sidebar-collapsed .sidebar-brand {
+        justify-content: flex-start;
+    }
+
+    .admin-container.sidebar-collapsed .sidebar-brand-text,
+    .admin-container.sidebar-collapsed .sidebar-user-info,
+    .admin-container.sidebar-collapsed .sidebar-section-label,
+    .admin-container.sidebar-collapsed .sidebar-link span,
+    .admin-container.sidebar-collapsed .sidebar-dropdown .dropdown-arrow,
+    .admin-container.sidebar-collapsed .logout-button span,
+    .admin-container.sidebar-collapsed .sidebar-footer-text {
+        display: initial;
+    }
+
+    .admin-container.sidebar-collapsed .sidebar-submenu {
+        display: flex;
+    }
+
+    .admin-container.sidebar-collapsed .sidebar-user {
+        justify-content: flex-start;
+        padding: 12px 9px;
+    }
+
+    .admin-container.sidebar-collapsed .sidebar-link,
+    .admin-container.sidebar-collapsed .logout-button {
+        justify-content: flex-start;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .government-header {
+        gap: 10px;
+    }
+
+    .header-text h2 {
+        font-size: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .header-text .republic {
+        font-size: 13px;
+    }
+
+    .header-text p {
+        font-size: 10px;
+    }
+
+    .page-heading {
+        padding: 14px 12px;
+    }
+
+    .page-heading h3 {
+        font-size: 17px;
+    }
+
+    .content-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .table-toolbar {
+        align-items: stretch;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+    
+}
+
+/* =========================================================
+   18. UPDATED ADMIN LAYOUT
+   Supports the revised admin.blade.php layout.
+   Keeps the original MGB teal / deep-green theme.
+========================================================= */
+
+:root {
+    --mgb-dark: #003b36;
+    --mgb-dark-2: #064c47;
+    --mgb-primary: #087779;
+    --mgb-accent: #16877c;
+    --mgb-light: #eaf3f1;
+    --mgb-page: #f5f7f7;
+    --mgb-border: #e2e9e8;
+    --mgb-text: #252536;
+    --mgb-muted: #6f7c7a;
+}
+
+/* Main shell */
+.admin-shell {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--mgb-page);
+}
+
+/* Sidebar in the revised layout */
+.admin-shell > .sidebar,
+.admin-shell .sidebar {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    height: auto;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1030;
+    background: linear-gradient(180deg, var(--mgb-dark) 0%, var(--mgb-dark-2) 100%);
+}
+
+/* Main column */
+.admin-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--mgb-page);
+}
+
+/* Top navigation bar */
+.admin-topbar {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 26px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--mgb-border);
+    box-shadow: 0 2px 8px rgba(0, 45, 41, 0.035);
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.topbar-menu-button {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mgb-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--mgb-dark);
+    font-size: 19px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.topbar-menu-button:hover {
+    background: var(--mgb-light);
+    color: var(--mgb-primary);
+}
+
+.topbar-welcome {
+    min-width: 0;
+    color: var(--mgb-text);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.topbar-welcome strong {
+    display: block;
+    color: var(--mgb-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topbar-welcome small {
+    color: var(--mgb-muted);
+    font-size: 11px;
+}
+
+/* Profile dropdown */
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-dropdown-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 240px;
+    padding: 6px 10px;
+    border: 1px solid var(--mgb-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--mgb-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-dropdown-button:hover,
+.profile-dropdown-button:focus {
+    background: var(--mgb-light);
+    border-color: #b9d5d0;
+}
+
+.profile-dropdown-button .profile-avatar,
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #d5e9e3;
+    color: var(--mgb-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-dropdown-button .profile-name {
+    overflow: hidden;
+    color: var(--mgb-dark);
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-dropdown-menu {
+    min-width: 190px;
+    padding: 7px;
+    border: 1px solid var(--mgb-border);
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 45, 41, 0.12);
+}
+
+.profile-dropdown-menu a,
+.profile-dropdown-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mgb-text);
+    text-align: left;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.profile-dropdown-menu a:hover,
+.profile-dropdown-menu button:hover {
+    background: var(--mgb-light);
+    color: var(--mgb-dark);
+}
+
+/* Content area and footer */
+.admin-content,
+.admin-main-content {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding: 25px;
+}
+
+.admin-footer {
+    padding: 13px 20px;
+    background: var(--mgb-dark);
+    color: #e0eeec;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* Revised layout heading */
+.admin-content .page-title,
+.admin-main-content .page-title {
+    margin: 0 0 5px;
+    color: var(--mgb-dark);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.admin-content .page-subtitle,
+.admin-main-content .page-subtitle {
+    margin: 0 0 22px;
+    color: var(--mgb-muted);
+    font-size: 12px;
+}
+
+/* Sidebar collapse for revised layout */
+.admin-shell.sidebar-collapsed > .sidebar,
+.admin-shell.sidebar-collapsed .sidebar {
+    flex-basis: 78px;
+    width: 78px;
+    min-width: 78px;
+}
+
+.admin-shell.sidebar-collapsed .sidebar-brand-text,
+.admin-shell.sidebar-collapsed .sidebar-user-info,
+.admin-shell.sidebar-collapsed .sidebar-section-label,
+.admin-shell.sidebar-collapsed .sidebar-link span,
+.admin-shell.sidebar-collapsed .sidebar-dropdown .dropdown-arrow,
+.admin-shell.sidebar-collapsed .sidebar-submenu,
+.admin-shell.sidebar-collapsed .logout-button span,
+.admin-shell.sidebar-collapsed .sidebar-footer-text {
+    display: none;
+}
+
+.admin-shell.sidebar-collapsed .sidebar-brand,
+.admin-shell.sidebar-collapsed .sidebar-user {
+    justify-content: center;
+}
+
+.admin-shell.sidebar-collapsed .sidebar-link,
+.admin-shell.sidebar-collapsed .logout-button {
+    justify-content: center;
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+/* Mobile sidebar overlay */
+.sidebar-overlay {
+    display: none;
+}
+
+/* Keep Bootstrap controls visually consistent */
+.admin-shell .btn-primary,
+.admin-shell .btn-success {
+    background-color: var(--mgb-primary);
+    border-color: var(--mgb-primary);
+}
+
+.admin-shell .btn-primary:hover,
+.admin-shell .btn-success:hover {
+    background-color: #065f60;
+    border-color: #065f60;
+}
+
+.admin-shell .form-control:focus,
+.admin-shell .form-select:focus {
+    border-color: #78aaa3;
+    box-shadow: 0 0 0 0.2rem rgba(8, 119, 121, 0.14);
+}
+
+/* Responsive behavior */
+@media (max-width: 992px) {
+    .admin-topbar {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .admin-content,
+    .admin-main-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-shell {
+        display: block;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .admin-shell > .sidebar,
+    .admin-shell .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 270px;
+        min-width: 270px;
+        min-height: 100vh;
+        height: 100%;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 1050;
+    }
+
+    .admin-shell.mobile-sidebar-open > .sidebar,
+    .admin-shell.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(0, 0, 0, 0.42);
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+        z-index: 1040;
+    }
+
+    .admin-shell.mobile-sidebar-open .sidebar-overlay {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .admin-shell.sidebar-collapsed > .sidebar,
+    .admin-shell.sidebar-collapsed .sidebar {
+        width: 270px;
+        min-width: 270px;
+        flex-basis: 270px;
+    }
+
+    .admin-shell.sidebar-collapsed .sidebar-brand-text,
+    .admin-shell.sidebar-collapsed .sidebar-user-info,
+    .admin-shell.sidebar-collapsed .sidebar-section-label,
+    .admin-shell.sidebar-collapsed .sidebar-link span,
+    .admin-shell.sidebar-collapsed .sidebar-dropdown .dropdown-arrow,
+    .admin-shell.sidebar-collapsed .logout-button span,
+    .admin-shell.sidebar-collapsed .sidebar-footer-text {
+        display: initial;
+    }
+
+    .admin-shell.sidebar-collapsed .sidebar-submenu {
+        display: flex;
+    }
+
+    .admin-shell.sidebar-collapsed .sidebar-brand,
+    .admin-shell.sidebar-collapsed .sidebar-user,
+    .admin-shell.sidebar-collapsed .sidebar-link,
+    .admin-shell.sidebar-collapsed .logout-button {
+        justify-content: flex-start;
+    }
+
+    .admin-shell.sidebar-collapsed .sidebar-user {
+        padding: 12px 9px;
+    }
+
+    .admin-shell.sidebar-collapsed .sidebar-link,
+    .admin-shell.sidebar-collapsed .logout-button {
+        padding: 10px 12px;
+    }
+
+    .admin-topbar {
+        min-height: 60px;
+        padding: 10px 14px;
+    }
+
+    .admin-content,
+    .admin-main-content {
+        padding: 15px;
+    }
+
+    .topbar-welcome small {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar-welcome strong {
+        font-size: 12px;
+    }
+
+    .profile-dropdown-button {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .profile-dropdown-button .profile-name {
+        display: none;
+    }
+
+    .admin-content,
+    .admin-main-content {
+        padding: 12px;
+    }
+}
+
+/* =========================================================
+   19. FINAL DASHBOARD POLISH
+   Refines heading scale, sidebar branding and spacing.
+========================================================= */
+
+/* Keep the dashboard title prominent without overpowering the page */
+.admin-topbar h1,
+.admin-topbar h2,
+.admin-topbar .page-heading,
+.admin-topbar .page-title,
+.admin-topbar .topbar-welcome strong {
+    color: var(--mgb-dark);
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+
+/* The welcome line should remain smaller than the page title */
+.admin-topbar .topbar-welcome {
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.admin-topbar .topbar-welcome small {
+    font-size: 11px;
+}
+
+/* Give the MGB branding enough room and allow the long name to wrap */
+.admin-shell .sidebar-brand {
+    gap: 9px;
+    min-width: 0;
+    padding-right: 2px;
+}
+
+.admin-shell .sidebar-brand-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.admin-shell .sidebar-brand-text strong {
+    display: block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    line-height: 1.25;
+    letter-spacing: 0.35px;
+}
+
+.admin-shell .sidebar-brand-text small {
+    display: block;
+    font-size: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.75px;
+}
+
+/* Keep the sidebar toggle compact so it does not squeeze the brand */
+.admin-shell .sidebar-toggle {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+}
+
+/* More balanced content spacing */
+.admin-content,
+.admin-main-content {
+    padding: 22px;
+}
+
+.admin-content .content-header,
+.admin-main-content .content-header {
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+}
+
+.admin-content .dashboard-cards,
+.admin-main-content .dashboard-cards {
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.admin-content .dashboard-card,
+.admin-main-content .dashboard-card {
+    min-height: 82px;
+    padding: 14px 16px;
+}
+
+/* Slightly tighten the application panel and toolbar */
+.admin-content .application-section,
+.admin-main-content .application-section {
+    padding: 13px;
+}
+
+.admin-content .table-toolbar,
+.admin-main-content .table-toolbar {
+    margin-bottom: 12px;
+    padding: 10px 11px;
+}
+
+.admin-content .application-table th,
+.admin-main-content .application-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.admin-content .application-table td,
+.admin-main-content .application-table td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Prevent the topbar from becoming oversized on narrower screens */
+@media (max-width: 768px) {
+    .admin-topbar h1,
+    .admin-topbar h2,
+    .admin-topbar .page-heading,
+    .admin-topbar .page-title,
+    .admin-topbar .topbar-welcome strong {
+        font-size: 20px;
+    }
+
+    .admin-content,
+    .admin-main-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-topbar h1,
+    .admin-topbar h2,
+    .admin-topbar .page-heading,
+    .admin-topbar .page-title,
+    .admin-topbar .topbar-welcome strong {
+        font-size: 18px;
+    }
+
+    .admin-content,
+    .admin-main-content {
+        padding: 12px;
+    }
+}
+
+/* =========================================================
+   20. FINAL MGB HEADER AND SIDEBAR REFINEMENT
+========================================================= */
+
+/* -------------------------
+   A. HEADER REDESIGN
+------------------------- */
+
+.admin-shell .admin-topbar {
+    min-height: 82px;
+    padding: 14px 25px;
+    background: linear-gradient(
+        110deg,
+        #003b36 0%,
+        #075b55 55%,
+        #087779 100%
+    ) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 45, 41, 0.12);
+}
+
+/* Header title */
+.admin-shell .admin-topbar .topbar-welcome strong {
+    color: #ffffff !important;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+
+.admin-shell .admin-topbar .topbar-welcome {
+    color: #e4f1ef !important;
+    font-size: 12px;
+}
+
+.admin-shell .admin-topbar .topbar-welcome small {
+    color: #c5dfda !important;
+    font-size: 11px;
+}
+
+/* Menu button */
+.admin-shell .admin-topbar .topbar-menu-button {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #ffffff;
+}
+
+.admin-shell .admin-topbar .topbar-menu-button:hover {
+    background: rgba(255,255,255,0.23);
+    color: #ffffff;
+}
+
+/* Profile button */
+.admin-shell .admin-topbar .profile-dropdown-button {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #ffffff;
+}
+
+.admin-shell .admin-topbar .profile-dropdown-button .profile-name,
+.admin-shell .admin-topbar .profile-dropdown-button > span,
+.admin-shell .admin-topbar .profile-dropdown-button > i {
+    color: #ffffff !important;
+}
+
+.admin-shell .admin-topbar .profile-dropdown-button:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+/* -------------------------
+   B. REMOVE UNNECESSARY LINES
+------------------------- */
+
+.admin-shell .admin-topbar,
+.admin-shell .sidebar-brand,
+.admin-shell .content-header,
+.admin-shell .page-heading {
+    border-bottom: none !important;
+}
+
+.admin-shell .sidebar-bottom-divider {
+    display: none !important;
+}
+
+/* -------------------------
+   C. COMPACT SIDEBAR
+------------------------- */
+
+.admin-shell .sidebar {
+    height: 100vh;
+    min-height: 100vh;
+    padding: 11px 11px 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+
+/* Branding */
+.admin-shell .sidebar-brand {
+    gap: 8px;
+    padding: 2px 2px 10px;
+    border-bottom: none !important;
+}
+
+.admin-shell .sidebar-brand-icon {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    font-size: 17px;
+}
+
+.admin-shell .sidebar-brand-text {
+    min-width: 0;
+}
+
+.admin-shell .sidebar-brand-text strong {
+    font-size: 9px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.admin-shell .sidebar-brand-text small {
+    font-size: 7px;
+    line-height: 1.25;
+}
+
+/* Sidebar toggle */
+.admin-shell .sidebar-toggle {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    flex-basis: 26px;
+}
+
+/* Admin profile */
+.admin-shell .sidebar-user {
+    gap: 8px;
+    margin: 9px 1px 10px;
+    padding: 8px 7px;
+}
+
+.admin-shell .sidebar-avatar {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    font-size: 14px;
+}
+
+.admin-shell .sidebar-user-info {
+    line-height: 1.3;
+}
+
+.admin-shell .sidebar-user-info strong {
+    font-size: 10px;
+}
+
+.admin-shell .sidebar-user-info small {
+    font-size: 8px;
+}
+
+.admin-shell .sidebar-user-status {
+    margin-top: 2px;
+    font-size: 8px;
+}
+
+/* Navigation groups */
+.admin-shell .sidebar-menu {
+    gap: 2px;
+}
+
+.admin-shell .sidebar-section-label {
+    margin: 8px 8px 3px;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* Main navigation buttons */
+.admin-shell .sidebar-link {
+    min-height: 35px;
+    padding: 6px 9px;
+    gap: 9px;
+    font-size: 10px;
+    border-radius: 7px;
+}
+
+.admin-shell .sidebar-link > i:first-child {
+    width: 17px;
+    min-width: 17px;
+    font-size: 15px;
+}
+
+/* Submenu links */
+.admin-shell .sidebar-submenu {
+    gap: 1px;
+    padding-left: 13px;
+}
+
+.admin-shell .sidebar-submenu a {
+    min-height: 29px;
+    padding: 5px 8px;
+    gap: 8px;
+    font-size: 9px;
+}
+
+.admin-shell .sidebar-submenu a i {
+    min-width: 15px;
+    font-size: 12px;
+}
+
+/* Logout area */
+.admin-shell .sidebar-bottom {
+    padding-top: 8px;
+}
+
+.admin-shell .logout-button {
+    min-height: 34px;
+    padding: 6px 9px;
+    gap: 9px;
+    font-size: 10px;
+}
+
+.admin-shell .logout-button i {
+    min-width: 16px;
+    font-size: 15px;
+}
+
+.admin-shell .sidebar-footer-text {
+    margin-top: 6px;
+    font-size: 8px;
+}
+
+/* -------------------------
+   D. SHORT LAPTOP SCREENS
+------------------------- */
+
+@media (max-height: 820px) and (min-width: 769px) {
+
+    .admin-shell .sidebar {
+        padding-top: 8px;
+        padding-bottom: 6px;
+    }
+
+    .admin-shell .sidebar-user {
+        margin-top: 6px;
+        margin-bottom: 7px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .admin-shell .sidebar-section-label {
+        margin-top: 5px;
+    }
+
+    .admin-shell .sidebar-link {
+        min-height: 31px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .admin-shell .sidebar-submenu a {
+        min-height: 27px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .admin-shell .sidebar-bottom {
+        padding-top: 5px;
+    }
+}
+
+/* -------------------------
+   E. MOBILE HEADER
+------------------------- */
+
+@media (max-width: 768px) {
+
+    .admin-shell .admin-topbar {
+        min-height: 68px;
+        padding: 10px 14px;
+    }
+
+    .admin-shell .admin-topbar .topbar-welcome strong {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-shell .admin-topbar {
+        min-height: 62px;
+        padding: 9px 11px;
+    }
+
+    .admin-shell .admin-topbar .topbar-welcome strong {
+        font-size: 16px;
+    }
+}
