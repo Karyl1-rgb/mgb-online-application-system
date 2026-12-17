@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('job_posting_qualifications', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('job_posting_id')
                 ->constrained('job_postings')
                 ->cascadeOnDelete();
@@ -24,18 +25,16 @@ return new class extends Migration
                 ->restrictOnDelete();
 
             $table->timestamps();
-            $table->unique(['job_posting_id', 'qualification_id']);
+
+            $table->unique(
+                ['job_posting_id', 'qualification_id'],
+                'jpq_posting_qualification_unique'
+            );
         });
     }
 
     public function down(): void
     {
-        Schema::table('job_posting_qualifications', function (Blueprint $table) {
-            $table->dropUnique(['job_posting_id', 'qualification_id']);
-            $table->dropForeign(['job_posting_id']);
-            $table->dropForeign(['qualification_id']);
-
-            $table->dropColumn(['job_posting_id', 'qualification_id']);
-        });
+        Schema::dropIfExists('job_posting_qualifications');
     }
 };
